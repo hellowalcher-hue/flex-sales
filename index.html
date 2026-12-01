@@ -490,7 +490,7 @@ body.locked{overflow:hidden}
     dp.querySelector('span').textContent=dateRu(d.today);
     dp.title='Данные на '+d.built_at;
 
-    var hl=y.hot_lost;
+    var hl=d.lists.hot_lost.length,un=d.lists.unanswered.length;
     var hw=plural(hl,'горячая клиентка ушла','горячие клиентки ушли','горячих клиенток ушли').split(' ');
     var headline='Вчера оплатили <b>'+short(y.paid_sum)+' ₽</b>. <b>'+hl+' '+hw[0]+'</b> '+hw[1]+' '+hw[2]+' без шага.';
 
@@ -511,12 +511,12 @@ body.locked{overflow:hidden}
       '<article class="kpi glass"><div class="lbl">Дошли до записи или&nbsp;оплаты</div>'+
         '<div class="num"><span data-count="'+conv+'">'+conv+'</span><small>%</small></div>'+
         '<div class="foot"><span class="chip mute">'+y.conv_ok+' из '+y.conv_n+'</span></div>'+mini(days.map(function(x){return x.conv_ok/x.conv_n}))+'</article>',
-      '<article class="kpi glass click'+(y.hot_lost>n.hot_lost?' bad':'')+'" data-list="hot_lost" tabindex="0" role="button"><div class="lbl">Ушли без шага</div>'+
-        '<div class="num"><span data-count="'+y.hot_lost+'">'+y.hot_lost+'</span><small>из '+y.hot+'</small></div>'+
-        '<div class="foot">'+delta(y.hot_lost,n.hot_lost,false)+'</div>'+mini(days.map(function(x){return x.hot_lost}))+'<span class="open">'+I.arrow+'</span></article>',
-      '<article class="kpi glass click'+(y.unanswered>n.unanswered?' bad':'')+'" data-list="unanswered" tabindex="0" role="button"><div class="lbl">Ждут ответа</div>'+
-        '<div class="num"><span data-count="'+y.unanswered+'">'+y.unanswered+'</span></div>'+
-        '<div class="foot">'+delta(y.unanswered,n.unanswered,false)+'</div>'+mini(days.map(function(x){return x.unanswered}))+'<span class="open">'+I.arrow+'</span></article>'
+      '<article class="kpi glass click bad" data-list="hot_lost" tabindex="0" role="button"><div class="lbl">Ушли без шага</div>'+
+        '<div class="num"><span data-count="'+hl+'">'+hl+'</span></div>'+
+        '<div class="foot"><span class="chip mute" title="горячие без записи и оплаты; ход за нами у '+hl+'">из '+d.lists.hot_lost_all+' без записи</span></div><span class="open">'+I.arrow+'</span></article>',
+      '<article class="kpi glass click bad" data-list="unanswered" tabindex="0" role="button"><div class="lbl">Ждут ответа</div>'+
+        '<div class="num"><span data-count="'+un+'">'+un+'</span></div>'+
+        '<div class="foot"><span class="chip mute" title="последней писала клиентка; без «спасибо» и «+», только где ход за нами">из '+d.lists.unanswered_all+' без ответа</span></div><span class="open">'+I.arrow+'</span></article>'
     ];
 
     var app=document.getElementById('app');
@@ -545,8 +545,8 @@ body.locked{overflow:hidden}
     countUp(app);
     app.querySelectorAll('.kpi.click').forEach(function(el){
       function go(){var k=el.dataset.list;openList(k==='hot_lost'
-        ?{title:'Ушли без шага',sub:[cl(y.hot_lost)+' с горячим интересом',y.label],ids:d.lists.hot_lost}
-        :{title:'Ждут ответа',sub:[cl(y.unanswered),y.label],ids:d.lists.unanswered})}
+        ?{title:'Ушли без шага',sub:[cl(hl)+' с горячим интересом',y.label],ids:d.lists.hot_lost}
+        :{title:'Ждут ответа',sub:[cl(un),y.label],ids:d.lists.unanswered})}
       el.addEventListener('click',go);
       el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
     });
