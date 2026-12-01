@@ -305,7 +305,7 @@ button{font:inherit;color:inherit}
 .state small{display:block;margin-top:8px;color:var(--ink-3);font-size:13px}
 
 /* ───────── второй экран ───────── */
-.page{position:fixed;inset:0;z-index:40;overflow-y:auto;overscroll-behavior:contain;
+.page{position:fixed;inset:0;z-index:40;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
   background:
     radial-gradient(900px 600px at 78% -10%,var(--bg-glow-1),transparent 70%),
     radial-gradient(700px 500px at 0% 30%,var(--bg-glow-2),transparent 70%),
@@ -347,7 +347,7 @@ body.locked{overflow:hidden}
 .tp.hot{background:#ff6a3d;box-shadow:0 0 0 3px rgba(255,106,61,.18)}
 .tp.warm{background:#f5b53d}
 .li .w{font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.li .m{margin-top:6px;font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .m{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .li .d{font-size:12px;color:var(--ink-2);white-space:nowrap;padding-top:2px;text-align:right}
 .d.late{color:var(--warm)}
 .d.now{color:var(--accent)}
